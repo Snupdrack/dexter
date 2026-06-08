@@ -304,9 +304,6 @@ function LandingView({ onLogin, onRegister, services }: { onLogin: () => void; o
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
           <div className="text-center">
-            <div className="flex justify-center mb-8">
-              <Image src="/logo.png" alt="DAX" width={120} height={120} className="drop-shadow-2xl" />
-            </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-6">
               DAX <span className="text-blue-500">Servicios Digitales</span>
             </h1>
@@ -457,7 +454,6 @@ function LoginView({ onLogin, onBack, onRegister }: { onLogin: (user: UserInfo, 
     <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Image src="/logo.png" alt="DAX" width={80} height={80} className="mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-white">Iniciar Sesión</h1>
           <p className="text-gray-400 mt-2">Accede a tu cuenta DAX</p>
         </div>
@@ -537,7 +533,6 @@ function RegisterView({ onRegister, onBack, onLogin }: { onRegister: (user: User
     <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Image src="/logo.png" alt="DAX" width={80} height={80} className="mx-auto mb-4" />
           <h1 className="text-2xl font-bold text-white">Crear Cuenta</h1>
           <p className="text-gray-400 mt-2">Regístrate en DAX</p>
         </div>
@@ -972,8 +967,8 @@ function UserRecargar({ user, onRefreshUser }: { user: UserInfo; onRefreshUser: 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!amount || parseFloat(amount) <= 0) {
-      toast({ title: 'Error', description: 'Ingresa un monto válido', variant: 'destructive' })
+    if (!amount || parseFloat(amount) < 350) {
+      toast({ title: 'Error', description: 'La recarga mínima es de $350.00', variant: 'destructive' })
       return
     }
     if (!reference) {
@@ -1056,7 +1051,7 @@ function UserRecargar({ user, onRefreshUser }: { user: UserInfo; onRefreshUser: 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
                 <Label className="text-gray-300">Monto ($)</Label>
-                <Input type="number" step="0.01" min="1" value={amount} onChange={e => setAmount(e.target.value)} placeholder="100.00" className="bg-gray-800 border-gray-700 text-white placeholder-gray-500" required />
+                <Input type="number" step="0.01" min="350" value={amount} onChange={e => setAmount(e.target.value)} placeholder="350.00" className="bg-gray-800 border-gray-700 text-white placeholder-gray-500" required />
               </div>
               <div className="space-y-2">
                 <Label className="text-gray-300">Número de Referencia</Label>

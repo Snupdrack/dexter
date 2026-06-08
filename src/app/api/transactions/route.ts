@@ -52,8 +52,8 @@ export async function POST(request: Request) {
     const body = await request.json()
     const { amount, reference, receiptUrl, notes } = body
 
-    if (!amount || amount <= 0) {
-      return NextResponse.json({ error: 'El monto debe ser mayor a 0' }, { status: 400 })
+    if (!amount || amount < 350) {
+      return NextResponse.json({ error: 'La recarga mínima es de $350.00' }, { status: 400 })
     }
 
     if (!reference) {
