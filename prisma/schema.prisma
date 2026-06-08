@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  password      String
+  name          String
+  phone         String?
+  role          String   @default("user") // "user" or "admin"
+  balance       Float    @default(0)
+  isActive      Boolean  @default(true)
+  sessionToken  String?  @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  transactions  Transaction[]
+  orders        Order[]
+}
+
+model Service {
+  id            String   @id @default(cuid())
+  name          String
+  description   String?
+  estimatedTime String
+  price         Float
+  category      String   @default("general")
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  orders        Order[]
+}
+
+model Transaction {
+  id            String   @id @default(cuid())
+  userId        String
+  type          String   // "deposit", "payment", "refund"
+  amount        Float
+  status        String   @default("pending") // "pending", "approved", "rejected"
+  reference     String?  // Bank transfer reference
+  receiptUrl    String?  // Uploaded receipt image
+  notes         String?
+  adminNotes    String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id])
+}
+
+model Order {
+  id            String   @id @default(cuid())
+  userId        String
+  serviceId     String
+  status        String   @default("pending") // "pending", "in_progress", "completed", "cancelled"
+  totalPrice    Float
+  notes         String?  // User notes for the service
+  adminNotes    String?
+  resultData    String?  // Result data (JSON string)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id])
+  service       Service  @relation(fields: [serviceId], references: [id])
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
